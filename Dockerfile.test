@@ -1,0 +1,14 @@
+FROM node:20-alpine
+
+WORKDIR /workspace
+
+COPY api-service/package.json api-service/package-lock.json ./api-service/
+RUN cd api-service && npm ci
+
+COPY consumer-service/package.json consumer-service/package-lock.json ./consumer-service/
+RUN cd consumer-service && npm ci
+
+COPY api-service ./api-service
+COPY consumer-service ./consumer-service
+
+CMD ["sh", "-c", "cd api-service && npm test && cd ../consumer-service && npm test"]

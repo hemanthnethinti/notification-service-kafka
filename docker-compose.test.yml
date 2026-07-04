@@ -1,0 +1,14 @@
+services:
+  test-suite:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      KAFKA_BROKERS: localhost:9092
+      KAFKA_TOPIC: user-activity
+      KAFKA_CONSUMER_GROUP: notification-consumer-group
+      DB_HOST: localhost
+      DB_PORT: 3306
+      DB_NAME: notification_db
+      DB_USER: test
+      DB_PASSWORD: test

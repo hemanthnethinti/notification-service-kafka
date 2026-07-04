@@ -1,0 +1,7 @@
+.git
+.env
+coverage/
+node_modules/
+**/node_modules/
+**/coverage/
+*.log
